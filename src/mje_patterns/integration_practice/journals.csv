@@ -1,0 +1,101 @@
+document_id,line_item,posting_date,company_code,gl_account,gl_account_description,debit_credit,amount,currency,reference,description,created_by
+JE202600001,1,10/4/2026,1000,610000,Office expenses,Debit,8037.91,PLN,REF-00001,Office expenses posting,USER002
+JE202600001,2,10/4/2026,1000,400100,Accounts payable,Credit,-8037.91,PLN,REF-00001,Office expenses posting,USER002
+JE202600002,1,10/7/2026,1000,620000,IT services expense,Debit,434.51,PLN,REF-00002,IT services expense posting,USER003
+JE202600002,2,10/7/2026,1000,400100,Accounts payable,Credit,-434.51,PLN,REF-00002,IT services expense posting,USER003
+JE202600003,1,10/10/2026,2000,130000,Prepaid expenses,Debit,3528.49,PLN,REF-00003,Prepaid expenses posting,USER004
+JE202600003,2,10/10/2026,2000,110000,Bank,Credit,-3528.49,PLN,REF-00003,Prepaid expenses posting,USER004
+JE202600004,1,10/13/2026,1000,700100,Travel expense,Debit,2887.23,EUR,REF-00004,Travel expense posting,USER005
+JE202600004,2,10/13/2026,1000,110000,Bank,Credit,-2887.23,EUR,REF-00004,Travel expense posting,USER005
+JE202600005,1,10/16/2026,1000,510000,Salary expense,Debit,9238.83,PLN,REF-00005,Salary expense posting,USER001
+JE202600005,2,10/16/2026,1000,210000,Payroll payable,Credit,-9238.83,PLN,REF-00005,Salary expense posting,USER001
+JE202600006,1,10/19/2026,2000,400100,Accounts payable,Debit,8499.16,PLN,REF-00006,Accounts payable posting,USER002
+JE202600006,2,10/19/2026,2000,110000,Bank,Credit,-8499.16,PLN,REF-00006,Accounts payable posting,USER002
+JE202600007,1,10/22/2026,1000,150000,Equipment,Debit,11165.72,PLN,REF-00007,Equipment posting,USER003
+JE202600007,2,10/22/2026,1000,400100,Accounts payable,Credit,-11165.72,PLN,REF-00007,Equipment posting,USER003
+JE202600008,1,10/25/2026,1000,630000,Consulting expense,Debit,1200.87,EUR,REF-00008,Consulting expense posting,USER004
+JE202600008,2,10/25/2026,1000,220000,Accrued liabilities,Credit,-1200.87,EUR,REF-00008,Consulting expense posting,USER004
+JE202600009,1,10/28/2026,2000,610000,Office expenses,Debit,5346.28,PLN,REF-00009,Office expenses posting,USER005
+JE202600009,2,10/28/2026,2000,400100,Accounts payable,Credit,-5346.28,PLN,REF-00009,Office expenses posting,USER005
+JE202600010,1,10/31/2026,1000,620000,IT services expense,Debit,493.74,PLN,REF-00010,IT services expense posting,USER001
+JE202600010,2,10/31/2026,1000,400100,Accounts payable,Credit,-493.74,PLN,REF-00010,IT services expense posting,USER001
+JE202600011,1,11/3/2026,1000,130000,Prepaid expenses,Debit,2830.64,PLN,REF-00011,Prepaid expenses posting,USER002
+JE202600011,2,11/3/2026,1000,110000,Bank,Credit,-2830.64,PLN,REF-00011,Prepaid expenses posting,USER002
+JE202600012,1,11/6/2026,2000,700100,Travel expense,Debit,6378.77,EUR,REF-00012,Travel expense posting,USER003
+JE202600012,2,11/6/2026,2000,110000,Bank,Credit,-6378.77,EUR,REF-00012,Travel expense posting,USER003
+JE202600013,1,11/9/2026,1000,510000,Salary expense,Debit,453.38,PLN,REF-00013,Salary expense posting,USER004
+JE202600013,2,11/9/2026,1000,210000,Payroll payable,Credit,-453.38,PLN,REF-00013,Salary expense posting,USER004
+JE202600014,1,11/12/2026,1000,400100,Accounts payable,Debit,2585.62,PLN,REF-00014,Accounts payable posting,USER005
+JE202600014,2,11/12/2026,1000,110000,Bank,Credit,-2585.62,PLN,REF-00014,Accounts payable posting,USER005
+JE202600015,1,11/15/2026,2000,150000,Equipment,Debit,8167.32,PLN,REF-00015,Equipment posting,USER001
+JE202600015,2,11/15/2026,2000,400100,Accounts payable,Credit,-8167.32,PLN,REF-00015,Equipment posting,USER001
+JE202600016,1,11/18/2026,1000,630000,Consulting expense,Debit,6868.65,EUR,REF-00016,Consulting expense posting,USER002
+JE202600016,2,11/18/2026,1000,220000,Accrued liabilities,Credit,-6868.65,EUR,REF-00016,Consulting expense posting,USER002
+JE202600017,1,11/21/2026,1000,610000,Office expenses,Debit,2852.95,PLN,REF-00017,Office expenses posting,USER003
+JE202600017,2,11/21/2026,1000,400100,Accounts payable,Credit,-2852.95,PLN,REF-00017,Office expenses posting,USER003
+JE202600018,1,11/24/2026,2000,620000,IT services expense,Debit,7417.16,PLN,REF-00018,IT services expense posting,USER004
+JE202600018,2,11/24/2026,2000,400100,Accounts payable,Credit,-7417.16,PLN,REF-00018,IT services expense posting,USER004
+JE202600019,1,11/27/2026,1000,130000,Prepaid expenses,Debit,10141.7,PLN,REF-00019,Prepaid expenses posting,USER005
+JE202600019,2,11/27/2026,1000,110000,Bank,Credit,-10141.7,PLN,REF-00019,Prepaid expenses posting,USER005
+JE202600020,1,11/30/2026,1000,700100,Travel expense,Debit,205.42,EUR,REF-00020,Travel expense posting,USER001
+JE202600020,2,11/30/2026,1000,110000,Bank,Credit,-205.42,EUR,REF-00020,Travel expense posting,USER001
+JE202600021,1,12/3/2026,2000,510000,Salary expense,Debit,10097.01,PLN,REF-00021,Salary expense posting,USER002
+JE202600021,2,12/3/2026,2000,210000,Payroll payable,Credit,-10097.01,PLN,REF-00021,Salary expense posting,USER002
+JE202600022,1,12/6/2026,1000,400100,Accounts payable,Debit,8764.48,PLN,REF-00022,Accounts payable posting,USER003
+JE202600022,2,12/6/2026,1000,110000,Bank,Credit,-8764.48,PLN,REF-00022,Accounts payable posting,USER003
+JE202600023,1,12/9/2026,1000,150000,Equipment,Debit,4335.6,PLN,REF-00023,Equipment posting,USER004
+JE202600023,2,12/9/2026,1000,400100,Accounts payable,Credit,-4335.6,PLN,REF-00023,Equipment posting,USER004
+JE202600024,1,12/12/2026,2000,630000,Consulting expense,Debit,2049.06,EUR,REF-00024,Consulting expense posting,USER005
+JE202600024,2,12/12/2026,2000,220000,Accrued liabilities,Credit,-2049.06,EUR,REF-00024,Consulting expense posting,USER005
+JE202600025,1,12/15/2026,1000,610000,Office expenses,Debit,11970.51,PLN,REF-00025,Office expenses posting,USER001
+JE202600025,2,12/15/2026,1000,400100,Accounts payable,Credit,-11970.51,PLN,REF-00025,Office expenses posting,USER001
+JE202600026,1,12/18/2026,1000,620000,IT services expense,Debit,4290.36,PLN,REF-00026,IT services expense posting,USER002
+JE202600026,2,12/18/2026,1000,400100,Accounts payable,Credit,-4290.36,PLN,REF-00026,IT services expense posting,USER002
+JE202600027,1,10/2/2026,2000,130000,Prepaid expenses,Debit,1272.73,PLN,REF-00027,Prepaid expenses posting,USER003
+JE202600027,2,10/2/2026,2000,110000,Bank,Credit,-1272.73,PLN,REF-00027,Prepaid expenses posting,USER003
+JE202600028,1,10/5/2026,1000,700100,Travel expense,Debit,1321.87,EUR,REF-00028,Travel expense posting,USER004
+JE202600028,2,10/5/2026,1000,110000,Bank,Credit,-1321.87,EUR,REF-00028,Travel expense posting,USER004
+JE202600029,1,10/8/2026,1000,510000,Salary expense,Debit,10612.74,PLN,REF-00029,Salary expense posting,USER005
+JE202600029,2,10/8/2026,1000,210000,Payroll payable,Credit,-10612.74,PLN,REF-00029,Salary expense posting,USER005
+JE202600030,1,10/11/2026,2000,400100,Accounts payable,Debit,7596.11,PLN,REF-00030,Accounts payable posting,USER001
+JE202600030,2,10/11/2026,2000,110000,Bank,Credit,-7596.11,PLN,REF-00030,Accounts payable posting,USER001
+JE202600031,1,10/14/2026,1000,150000,Equipment,Debit,10113.21,PLN,REF-00031,Equipment posting,USER002
+JE202600031,2,10/14/2026,1000,400100,Accounts payable,Credit,-10113.21,PLN,REF-00031,Equipment posting,USER002
+JE202600032,1,10/17/2026,1000,630000,Consulting expense,Debit,9155.43,EUR,REF-00032,Consulting expense posting,USER003
+JE202600032,2,10/17/2026,1000,220000,Accrued liabilities,Credit,-9155.43,EUR,REF-00032,Consulting expense posting,USER003
+JE202600033,1,10/20/2026,2000,610000,Office expenses,Debit,6760.82,PLN,REF-00033,Office expenses posting,USER004
+JE202600033,2,10/20/2026,2000,400100,Accounts payable,Credit,-6760.82,PLN,REF-00033,Office expenses posting,USER004
+JE202600034,1,10/23/2026,1000,620000,IT services expense,Debit,12167.31,PLN,REF-00034,IT services expense posting,USER005
+JE202600034,2,10/23/2026,1000,400100,Accounts payable,Credit,-12167.31,PLN,REF-00034,IT services expense posting,USER005
+JE202600035,1,10/26/2026,1000,130000,Prepaid expenses,Debit,4809.36,PLN,REF-00035,Prepaid expenses posting,USER001
+JE202600035,2,10/26/2026,1000,110000,Bank,Credit,-4809.36,PLN,REF-00035,Prepaid expenses posting,USER001
+JE202600036,1,10/29/2026,2000,700100,Travel expense,Debit,6956.5,EUR,REF-00036,Travel expense posting,USER002
+JE202600036,2,10/29/2026,2000,110000,Bank,Credit,-6956.5,EUR,REF-00036,Travel expense posting,USER002
+JE202600037,1,11/1/2026,1000,510000,Salary expense,Debit,10388.88,PLN,REF-00037,Salary expense posting,USER003
+JE202600037,2,11/1/2026,1000,210000,Payroll payable,Credit,-10388.88,PLN,REF-00037,Salary expense posting,USER003
+JE202600038,1,11/4/2026,1000,400100,Accounts payable,Debit,7779.18,PLN,REF-00038,Accounts payable posting,USER004
+JE202600038,2,11/4/2026,1000,110000,Bank,Credit,-7779.18,PLN,REF-00038,Accounts payable posting,USER004
+JE202600039,1,11/7/2026,2000,150000,Equipment,Debit,10788.62,PLN,REF-00039,Equipment posting,USER005
+JE202600039,2,11/7/2026,2000,400100,Accounts payable,Credit,-10788.62,PLN,REF-00039,Equipment posting,USER005
+JE202600040,1,11/10/2026,1000,630000,Consulting expense,Debit,7269.73,EUR,REF-00040,Consulting expense posting,USER001
+JE202600040,2,11/10/2026,1000,220000,Accrued liabilities,Credit,-7269.73,EUR,REF-00040,Consulting expense posting,USER001
+JE202600041,1,11/13/2026,1000,610000,Office expenses,Debit,8844.08,PLN,REF-00041,Office expenses posting,USER002
+JE202600041,2,11/13/2026,1000,400100,Accounts payable,Credit,-8844.08,PLN,REF-00041,Office expenses posting,USER002
+JE202600042,1,11/16/2026,2000,620000,IT services expense,Debit,692.08,PLN,REF-00042,IT services expense posting,USER003
+JE202600042,2,11/16/2026,2000,400100,Accounts payable,Credit,-692.08,PLN,REF-00042,IT services expense posting,USER003
+JE202600043,1,11/19/2026,1000,130000,Prepaid expenses,Debit,2945.24,PLN,REF-00043,Prepaid expenses posting,USER004
+JE202600043,2,11/19/2026,1000,110000,Bank,Credit,-2945.24,PLN,REF-00043,Prepaid expenses posting,USER004
+JE202600044,1,11/22/2026,1000,700100,Travel expense,Debit,3706.18,EUR,REF-00044,Travel expense posting,USER005
+JE202600044,2,11/22/2026,1000,110000,Bank,Credit,-3706.18,EUR,REF-00044,Travel expense posting,USER005
+JE202600045,1,11/25/2026,2000,510000,Salary expense,Debit,1112.43,PLN,REF-00045,Salary expense posting,USER001
+JE202600045,2,11/25/2026,2000,210000,Payroll payable,Credit,-1112.43,PLN,REF-00045,Salary expense posting,USER001
+JE202600046,1,11/28/2026,1000,400100,Accounts payable,Debit,3005.79,PLN,REF-00046,Accounts payable posting,USER002
+JE202600046,2,11/28/2026,1000,110000,Bank,Credit,-3005.79,PLN,REF-00046,Accounts payable posting,USER002
+JE202600047,1,12/1/2026,1000,150000,Equipment,Debit,1374.89,PLN,REF-00047,Equipment posting,USER003
+JE202600047,2,12/1/2026,1000,400100,Accounts payable,Credit,-1374.89,PLN,REF-00047,Equipment posting,USER003
+JE202600048,1,12/4/2026,2000,630000,Consulting expense,Debit,3564.92,EUR,REF-00048,Consulting expense posting,USER004
+JE202600048,2,12/4/2026,2000,220000,Accrued liabilities,Credit,-3564.92,EUR,REF-00048,Consulting expense posting,USER004
+JE202600049,1,12/7/2026,1000,610000,Office expenses,Debit,7991.59,PLN,REF-00049,Office expenses posting,USER005
+JE202600049,2,12/7/2026,1000,400100,Accounts payable,Credit,-7991.59,PLN,REF-00049,Office expenses posting,USER005
+JE202600050,1,12/10/2026,1000,620000,IT services expense,Debit,4639.8,PLN,REF-00050,IT services expense posting,USER001
+JE202600050,2,12/10/2026,1000,400100,Accounts payable,Credit,-4639.8,PLN,REF-00050,IT services expense posting,USER001
