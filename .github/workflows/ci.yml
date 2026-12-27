@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      MJE_API_KEYS: ci-dummy-key
+      MJE_WEBHOOK_SECRET: ci-dummy-secret
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fail if .env is committed
+        run: |
+          if git ls-files | grep -qx '.env'; then
+            echo "::error::.env is committed to Git - remove it and rotate the secrets"
+            exit 1
+          fi
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run unit tests
+        run: uv run python -m unittest discover -s tests -v
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t mje-patterns:ci .
+
+      - name: Start container
+        run: |
+          docker run -d --name mje -p 8000:8000 \
+            -e MJE_API_KEYS=ci-dummy-key \
+            -e MJE_WEBHOOK_SECRET=ci-dummy-secret \
+            mje-patterns:ci
+
+      - name: Wait until healthy
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fs http://localhost:8000/health; then exit 0; fi
+            sleep 1
+          done
+          echo "::error::container did not become healthy"
+          exit 1
+
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+
+      - name: Smoke tests against the running container
+        env:
+          SMOKE_BASE_URL: http://localhost:8000
+        run: uv run python -m unittest tests.test_container_smoke -v
+
+      - name: Show container logs if something failed
+        if: failure()
+        run: docker logs mje
