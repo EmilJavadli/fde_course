@@ -17,6 +17,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 # 6. Your code SECOND - changes often, so it comes after the slow step
+COPY README.md ./README.md
 COPY src ./src
 RUN uv sync --frozen --no-dev
 
