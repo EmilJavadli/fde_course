@@ -12,6 +12,7 @@ from mje_patterns.jobs import run_analysis_job
 from mje_patterns.storage import JobStore, ResultStore
 
 API_KEY = "test-key"
+WEBHOOK_SECRET = "test-secret"
 
 CSV_COMMA = (
     "doc_id,gl_account,amount\n"
@@ -32,7 +33,7 @@ class ApiTestCase(unittest.TestCase):
     def setUp(self):
         self.store = ResultStore()
         self.jobs = JobStore()
-        self.settings = Settings(_env_file=None, min_occurrences=2, api_key=API_KEY,
+        self.settings = Settings(_env_file=None, min_occurrences=2, api_keys=API_KEY, webhook_secret=WEBHOOK_SECRET,
                                  max_upload_bytes=1_000)
 
         app.dependency_overrides[get_store] = lambda: self.store

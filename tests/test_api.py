@@ -10,6 +10,7 @@ from mje_patterns.dependencies import get_store
 from mje_patterns.storage import ResultStore
 
 API_KEY = "test-key"
+WEBHOOK_SECRET = "test-secret"
 
 LINES = [
     {"doc_id": "1", "gl_account": "110000", "amount": "100.00", "posting_date": "2026-12-01"},
@@ -26,7 +27,7 @@ class ApiTestCase(unittest.TestCase):
 
     def setUp(self):
         self.store = ResultStore()
-        self.settings = Settings(_env_file=None, min_occurrences=2, api_key=API_KEY)
+        self.settings = Settings(_env_file=None, min_occurrences=2, api_keys=API_KEY, webhook_secret=WEBHOOK_SECRET)
 
         app.dependency_overrides[get_store] = lambda: self.store
         app.dependency_overrides[get_settings] = lambda: self.settings
@@ -56,7 +57,7 @@ class TestCreateAnalysis(ApiTestCase):
         self.assertIsNotNone(self.store.get(body["analysis_id"]))   # Saved in OUR store
 
     def test_uses_configured_default_when_not_given(self):
-        self.settings = Settings(_env_file=None, min_occurrences=3, api_key=API_KEY)
+        self.settings = Settings(_env_file=None, min_occurrences=3, api_keys=API_KEY, webhook_secret=WEBHOOK_SECRET)
 
         body = self.create_analysis().json()
 
@@ -117,12 +118,6 @@ class TestTask3ApiKey(ApiTestCase):
     def test_no_header_at_all_returns_401(self):
         bare = TestClient(app, raise_server_exceptions=False)
         self.assertEqual(bare.get("/v1/analyses").status_code, 401)
-
-    def test_unconfigured_key_rejects_everything(self):
-        self.settings = Settings(_env_file=None, api_key=None)
-        with self.assertLogs("mje_patterns.dependencies", level="ERROR"):
-            response = self.client.get("/v1/analyses")
-        self.assertEqual(response.status_code, 401)
 
 
 class TestUnexpectedErrors(ApiTestCase):

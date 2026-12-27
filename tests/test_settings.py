@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from pydantic import ValidationError
 
-from mje_patterns.settings import Settings
+from mje_patterns.config import Settings
 
 STRONG = "k" * 40
 BASE_ENV = {"MJE_API_KEYS": "dev-key", "MJE_WEBHOOK_SECRET": "wh-secret"}

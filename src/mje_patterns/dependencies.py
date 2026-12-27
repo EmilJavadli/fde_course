@@ -9,8 +9,7 @@ from mje_patterns.webhooks import EventStore
 
 from fastapi import Depends, Query, HTTPException, Header
 
-# from mje_patterns.config import Settings, get_settings
-from mje_patterns.settings import Settings, get_settings
+from mje_patterns.config import Settings, get_settings
 from mje_patterns.storage import JobStore, ResultStore
 
 logger = logging.getLogger(__name__)
