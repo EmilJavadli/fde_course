@@ -9,6 +9,7 @@ from pydantic import ValidationError
 from mje_patterns.config import Settings
 
 STRONG = "k" * 40
+PROD_DB = "postgresql://user:pw@db.example.com:5432/mje"   # fake; nothing connects to it
 BASE_ENV = {"MJE_API_KEYS": "dev-key", "MJE_WEBHOOK_SECRET": "wh-secret"}
 
 
@@ -37,6 +38,15 @@ class TestTask1RequiredSecrets(unittest.TestCase):
         s = make(BASE_ENV)
         self.assertEqual(s.app_env, "dev")
         self.assertEqual(s.data_dir, Path("data"))
+
+    def test_prod_accepts_strong_secrets(self):
+        s = make({"MJE_APP_ENV": "prod", "MJE_API_KEYS": STRONG,
+                    "MJE_WEBHOOK_SECRET": STRONG, "MJE_DATABASE_URL": PROD_DB})
+        self.assertEqual(s.app_env, "prod")
+
+    def test_prod_rejects_sqlite(self):
+        with self.assertRaisesRegex(ValidationError, "real database"):
+            make({"MJE_APP_ENV": "prod", "MJE_API_KEYS": STRONG, "MJE_WEBHOOK_SECRET": STRONG})
 
 
 class TestTask2SecretsStayHidden(unittest.TestCase):
@@ -71,9 +81,6 @@ class TestTask3Validation(unittest.TestCase):
         with self.assertRaises(ValidationError):
             make({"MJE_APP_ENV": "prod", "MJE_API_KEYS": STRONG, "MJE_WEBHOOK_SECRET": "short"})
 
-    def test_prod_accepts_strong_secrets(self):
-        s = make({"MJE_APP_ENV": "prod", "MJE_API_KEYS": STRONG, "MJE_WEBHOOK_SECRET": STRONG})
-        self.assertEqual(s.app_env, "prod")
 
 
 class TestTask4KeyRotation(unittest.TestCase):

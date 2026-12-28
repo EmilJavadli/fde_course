@@ -23,11 +23,7 @@ async def export_ready(request: Request, background_tasks: BackgroundTasks, resp
                        settings: SettingsDep, events: EventsDep, now: NowDep,
                        x_timestamp: Annotated[str | None, Header()] = None,
                        x_signature: Annotated[str | None, Header()] = None) -> dict[str, str]:
-    if settings.webhook_secret is None:
-        logger.error("MJE_WEBHOOK_SECRET is not configured; rejecting webhook")
-        raise HTTPException(status_code=401, detail="Invalid webhook signature")
-
-    body = await request.body()                     # The EXACT bytes the sender signed
+    body = await request.body()  # The EXACT bytes the sender signed
     try:
         verify(settings.webhook_secret.get_secret_value(), x_timestamp, x_signature, body, now)
     except WebhookVerificationError as e:
@@ -39,11 +35,10 @@ async def export_ready(request: Request, background_tasks: BackgroundTasks, resp
     except ValidationError:
         raise HTTPException(status_code=422, detail="Invalid event body") from None
 
-    # TODO Task 3: if this event_id was seen before, return 200 {"status": "duplicate"}
-    if events.is_known(event.event_id):
+    # One atomic step: the database decides who is first, even across replicas
+    if not events.try_claim(event.event_id):
         response.status_code = status.HTTP_200_OK
         return {"status": "duplicate"}
 
-    events.mark_received(event.event_id)
     background_tasks.add_task(handle_export_ready, event, events)
     return {"status": "accepted"}

@@ -39,7 +39,8 @@ class Settings(BaseSettings):
     # --- secrets ---
     api_keys: SecretStr  # REQUIRED. Comma-separated keys clients may send, e.g. "new-key,old-key"
     webhook_secret: SecretStr  # REQUIRED. Shared secret for webhook signatures
-    llm_api_key: SecretStr | None = None  # optional: only needed when the LLM feature is used
+    llm_api_key: SecretStr | None = None
+    database_url: SecretStr = SecretStr("sqlite:///./data/mje.db")  # local default; prod must override
 
     @field_validator("api_keys")
     @classmethod
@@ -58,6 +59,8 @@ class Settings(BaseSettings):
         for key in self.api_key_list():
             if key in WEAK_KEYS or len(key) < 32:
                 raise ValueError("prod API keys must be at least 32 characters and not a dev value")
+        if self.database_url.get_secret_value().startswith("sqlite"):
+            raise ValueError("prod must use a real database, not SQLite")
         if len(self.webhook_secret.get_secret_value()) < 32:
             raise ValueError("prod webhook secret must be at least 32 characters")
         return self
@@ -83,6 +86,7 @@ class Settings(BaseSettings):
             "api_keys": f"{len(self.api_key_list())} key(s) configured",
             "webhook_secret": "set",
             "llm_api_key": "set" if self.llm_api_key else "not set",
+            "database_url": "set",
         }
 
 

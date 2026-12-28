@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import logging
 from datetime import datetime
+import threading
 
 from pydantic import BaseModel, Field
 
@@ -49,19 +50,30 @@ class EventStore:
     """Remembers which events we've seen, so retried deliveries are processed once."""
 
     def __init__(self) -> None:
-        self._status: dict[str, str] = {}
+        self._statuses: dict[str, str] = {}
+        self._lock = threading.Lock()
+
+    def try_claim(self, event_id: str) -> bool:
+        with self._lock:                       
+            if event_id in self._statuses:
+                return False
+            self._statuses[event_id] = "received"
+            return True
 
     def is_known(self, event_id: str) -> bool:
-        return event_id in self._status
+        return event_id in self._statuses
 
     def mark_received(self, event_id: str) -> None:
-        self._status[event_id] = "received"
+        self._statuses[event_id] = "received"
 
     def mark_processed(self, event_id: str) -> None:
-        self._status[event_id] = "processed"
+        self._statuses[event_id] = "processed"
 
     def status(self, event_id: str) -> str | None:
-        return self._status.get(event_id)
+        return self._statuses.get(event_id)
+
+    def mark(self, event_id: str, status: str) -> None:
+        self._statuses[event_id] = status
 
 
 def handle_export_ready(event: ExportReadyEvent, events: EventStore) -> None:

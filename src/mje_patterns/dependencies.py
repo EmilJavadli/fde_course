@@ -1,64 +1,74 @@
 """Things endpoints need, provided through FastAPI's Depends."""
-from dataclasses import dataclass
 import logging
-import secrets
-from typing import Annotated
 import time
+from dataclasses import dataclass
+from functools import lru_cache
+from typing import Annotated
 
-from mje_patterns.webhooks import EventStore
-
-from fastapi import Depends, Query, HTTPException, Header
+from fastapi import Depends, Header, HTTPException, Query
+from sqlalchemy import Engine
 
 from mje_patterns.config import Settings, get_settings
-from mje_patterns.storage import JobStore, ResultStore
+from mje_patterns.db import create_tables, make_engine
+from mje_patterns.sql_stores import SqlEventStore, SqlResultStore, SqlJobStore
+from mje_patterns.storage import JobStore
 
 logger = logging.getLogger(__name__)
 
 
-_store = ResultStore()
-_jobs = JobStore()                 
+# ---------------------------------------------------------------- database
+@lru_cache
+def get_engine() -> Engine:
+    """Create the database engine once, on first use (not at import time)."""
+    settings = get_settings()
+    engine = make_engine(settings.database_url.get_secret_value())
+    create_tables(engine)
+    logger.info("Database engine ready")
+    return engine
 
+
+EngineDep = Annotated[Engine, Depends(get_engine)]
+
+
+# ---------------------------------------------------------------- stores
+def get_store(engine: EngineDep) -> SqlResultStore:
+    return SqlResultStore(engine)
+
+
+def get_event_store(engine: EngineDep) -> SqlEventStore:
+    return SqlEventStore(engine)
+
+
+def get_job_store() -> SqlJobStore:
+    return SqlJobStore(get_engine())
+
+
+# ---------------------------------------------------------------- other dependencies
 @dataclass
 class Page:
     limit: int
     offset: int
 
-def pagination(limit: int = Query(default=10, ge=1, le=100), 
+
+def pagination(limit: int = Query(default=10, ge=1, le=100),
                offset: int = Query(default=0, ge=0)) -> Page:
     return Page(limit=limit, offset=offset)
-
-
-def get_store() -> ResultStore:
-    return _store
-
-
-def get_job_store() -> JobStore:
-    return _jobs
-
-
-JobsDep = Annotated[JobStore, Depends(get_job_store)]
-StoreDep = Annotated[ResultStore, Depends(get_store)]
-SettingsDep = Annotated[Settings, Depends(get_settings)]
-PageDep = Annotated[Page, Depends(pagination)]
-
-def require_api_key(settings: Settings = Depends(get_settings),
-                    x_api_key: Annotated[str | None, Header()] = None) -> None:
-    if x_api_key is None or not settings.is_valid_api_key(x_api_key):
-        raise HTTPException(status_code=401, detail="Invalid or missing API key")
-
-    
-
-
-_events = EventStore()
-
-
-def get_event_store() -> EventStore:
-    return _events
 
 
 def get_now() -> float:
     return time.time()
 
 
-EventsDep = Annotated[EventStore, Depends(get_event_store)]
+def require_api_key(settings: Settings = Depends(get_settings),
+                    x_api_key: Annotated[str | None, Header()] = None) -> None:
+    if x_api_key is None or not settings.is_valid_api_key(x_api_key):
+        raise HTTPException(status_code=401, detail="Invalid or missing API key")
+
+
+# ---------------------------------------------------------------- shortcuts for endpoints
+StoreDep = Annotated[SqlResultStore, Depends(get_store)]
+EventsDep = Annotated[SqlEventStore, Depends(get_event_store)]
+JobsDep = Annotated[SqlJobStore, Depends(get_job_store)]
+SettingsDep = Annotated[Settings, Depends(get_settings)]
+PageDep = Annotated[Page, Depends(pagination)]
 NowDep = Annotated[float, Depends(get_now)]
