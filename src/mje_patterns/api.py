@@ -28,7 +28,7 @@ async def lifespan(app: FastAPI):
     logger.info("Starting mje-patterns with settings: %s", settings.safe_summary())
     yield  # the app runs here
 
-app = FastAPI(title="MJE Patterns API", version="0.2.0")
+app = FastAPI(title="MJE Patterns API", version="0.2.0", lifespan=lifespan)
 app.include_router(analyses.router, prefix="/v1")
 app.include_router(jobs.router, prefix="/v1")
 app.include_router(webhooks.router, prefix="/v1")

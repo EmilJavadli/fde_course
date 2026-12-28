@@ -21,6 +21,19 @@ LINES = [
     {"doc_id": "3", "gl_account": "500000", "amount": "-10.00", "posting_date": "2026-12-03"},
 ]
 
+class TestStartupLog(unittest.TestCase):
+    def test_startup_logs_safe_summary_without_secrets(self):
+        settings = Settings(_env_file=None, api_keys=API_KEY, webhook_secret=WEBHOOK_SECRET)
+
+        with patch("mje_patterns.api.get_settings", return_value=settings), \
+             self.assertLogs("mje_patterns.api", level="INFO") as logs:
+            with TestClient(app):  # "with" runs the lifespan (startup and shutdown)
+                pass
+
+        text = "\n".join(logs.output)
+        self.assertIn("1 key(s) configured", text)
+        self.assertNotIn("test-key", text)
+        self.assertNotIn("test-secret", text)
 
 class ApiTestCase(unittest.TestCase):
     """Every test gets its OWN store and settings, injected via dependency overrides."""
