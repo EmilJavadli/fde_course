@@ -9,6 +9,10 @@ from mje_patterns.config import Settings, get_settings
 from mje_patterns.dependencies import get_store
 from mje_patterns.storage import ResultStore
 
+from mje_patterns.db import create_tables, make_engine
+from mje_patterns.dependencies import get_store
+from mje_patterns.sql_stores import SqlResultStore
+
 API_KEY = "test-key"
 WEBHOOK_SECRET = "test-secret"
 
@@ -20,6 +24,7 @@ LINES = [
     {"doc_id": "3", "gl_account": "400000", "amount": "10.00", "posting_date": "2026-12-03"},
     {"doc_id": "3", "gl_account": "500000", "amount": "-10.00", "posting_date": "2026-12-03"},
 ]
+
 
 class TestStartupLog(unittest.TestCase):
     def test_startup_logs_safe_summary_without_secrets(self):
@@ -53,6 +58,24 @@ class ApiTestCase(unittest.TestCase):
         body = {"lines": LINES if lines is None else lines, **extra}
         return self.client.post("/v1/analyses", json=body)
 
+class TestApiWithSqlStore(ApiTestCase):
+    def setUp(self):
+        super().setUp()
+        engine = make_engine("sqlite://")
+        create_tables(engine)
+        self.addCleanup(engine.dispose)
+        self.store = SqlResultStore(engine)
+        app.dependency_overrides[get_store] = lambda: self.store
+
+    def test_create_get_and_idempotent_replay(self):
+        headers = {"Idempotency-Key": "abc-123"}
+        first = self.client.post("/v1/analyses", json={"lines": LINES}, headers=headers)
+        second = self.client.post("/v1/analyses", json={"lines": LINES}, headers=headers)
+
+        self.assertEqual(first.status_code, 201)
+        self.assertEqual(first.json()["analysis_id"], second.json()["analysis_id"])
+        got = self.client.get(f"/v1/analyses/{first.json()['analysis_id']}")
+        self.assertEqual(got.status_code, 200)
 
 class TestHealth(ApiTestCase):
     def test_health_needs_no_key(self):

@@ -8,6 +8,7 @@ from sqlalchemy import Engine, delete, insert, select, update
 from sqlalchemy.exc import IntegrityError
 
 from mje_patterns.db import analyses, webhook_events, jobs
+from mje_patterns.models import CoverageResult
 
 
 def utc_now() -> datetime:
@@ -21,7 +22,7 @@ class SqlResultStore:
         self._new_id = new_id
         self._clock = clock
 
-    def save(self, result: dict, idempotency_key: str | None = None) -> str:
+    def save(self, result: CoverageResult, idempotency_key: str | None = None) -> str:
         """Store a result and return its analysis_id.
 
         If the idempotency key was already used, return the EXISTING id.
@@ -33,31 +34,34 @@ class SqlResultStore:
                 conn.execute(insert(analyses).values(
                     analysis_id=analysis_id,
                     idempotency_key=idempotency_key,
-                    result_json=json.dumps(result),
+                    result_json=result.model_dump_json(),
                     created_at=self._clock(),
                 ))
             return analysis_id
         except IntegrityError:
             if idempotency_key is None:
                 raise
-            existing = self.find_by_key(idempotency_key)
-            if existing is None:
+            existing_id = self.find_by_key(idempotency_key)
+            if existing_id is None:
                 raise
-            return existing["analysis_id"]
+            return existing_id
 
-    def get(self, analysis_id: str) -> dict | None:
+    def get(self, analysis_id: str) -> CoverageResult | None:
         with self._engine.connect() as conn:
-            row = conn.execute(select(analyses).where(analyses.c.analysis_id == analysis_id)).first()
-        return self._to_record(row)
+            result_json = conn.execute(
+                select(analyses.c.result_json).where(analyses.c.analysis_id == analysis_id)
+            ).scalar_one_or_none()
+        if result_json is None:
+            return None
+        return CoverageResult.model_validate_json(result_json)
 
-    def find_by_key(self, idempotency_key: str) -> dict | None:
+    def find_by_key(self, idempotency_key: str) -> str | None:
         with self._engine.connect() as conn:
-            row = conn.execute(
-                select(analyses).where(analyses.c.idempotency_key == idempotency_key)
-            ).first()
-        return self._to_record(row)
+            return conn.execute(
+                select(analyses.c.analysis_id).where(analyses.c.idempotency_key == idempotency_key)
+            ).scalar_one_or_none()
 
-    def list_ids(self, limit: int = 20, offset: int = 0) -> list[str]:
+    def list_ids(self, limit: int = 20, offset: int = 0) -> list:
         query = (select(analyses.c.analysis_id)
                  .order_by(analyses.c.created_at, analyses.c.analysis_id)
                  .limit(limit).offset(offset))
@@ -68,13 +72,6 @@ class SqlResultStore:
         with self._engine.begin() as conn:
             result = conn.execute(delete(analyses).where(analyses.c.analysis_id == analysis_id))
         return result.rowcount == 1
-
-    @staticmethod
-    def _to_record(row) -> dict | None:
-        if row is None:
-            return None
-        return {"analysis_id": row.analysis_id, "result": json.loads(row.result_json)}
-
 
 class SqlEventStore:
     def __init__(self, engine: Engine, clock: Callable[[], datetime] = utc_now):
