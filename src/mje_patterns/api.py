@@ -1,15 +1,32 @@
 """Application setup: create the app, attach routers and error handlers."""
+from contextlib import asynccontextmanager
 import logging
 
+from fastapi.concurrency import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from mje_patterns.routers import analyses, jobs, webhooks
+from mje_patterns.config import get_settings
 
 
 logger = logging.getLogger(__name__)
+
+def configure_logging(level: str) -> None:
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    settings = get_settings()
+    configure_logging(settings.log_level)
+    logger.info("Starting mje-patterns with settings: %s", settings.safe_summary())
+    yield  # the app runs here
 
 app = FastAPI(title="MJE Patterns API", version="0.2.0")
 app.include_router(analyses.router, prefix="/v1")

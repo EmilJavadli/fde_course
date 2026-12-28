@@ -13,7 +13,7 @@ from mje_patterns.config import Settings, get_settings
 from mje_patterns.storage import JobStore, ResultStore
 
 logger = logging.getLogger(__name__)
-logger.info("Starting with settings: %s", get_settings().safe_summary())
+
 
 _store = ResultStore()
 _jobs = JobStore()                 
