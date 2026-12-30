@@ -10,6 +10,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from mje_patterns.routers import analyses, jobs, webhooks
 from mje_patterns.config import get_settings
+from mje_patterns.routers import intake
+
 
 
 logger = logging.getLogger(__name__)
@@ -32,7 +34,7 @@ app = FastAPI(title="MJE Patterns API", version="0.2.0", lifespan=lifespan)
 app.include_router(analyses.router, prefix="/v1")
 app.include_router(jobs.router, prefix="/v1")
 app.include_router(webhooks.router, prefix="/v1")
-
+app.include_router(intake.router, prefix="/v1")
 
 @app.get("/health")
 def health() -> dict[str, str]:

@@ -12,6 +12,8 @@ from mje_patterns.config import Settings, get_settings
 from mje_patterns.db import create_tables, make_engine
 from mje_patterns.sql_stores import SqlEventStore, SqlResultStore, SqlJobStore
 from mje_patterns.storage import JobStore
+from mje_patterns.file_storage import BlobFileStorage, FileStorage, LocalFileStorage
+from mje_patterns.intake_store import SqlIntakeStore
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +28,14 @@ def get_engine() -> Engine:
     logger.info("Database engine ready")
     return engine
 
+@lru_cache
+def get_file_storage() -> FileStorage:
+    """Created once per process, on first use. Local folder or Blob, depending on settings."""
+    settings = get_settings()
+    if settings.intake_backend == "blob":
+        return BlobFileStorage.from_connection_string(
+            settings.blob_connection_string.get_secret_value(), settings.blob_container)
+    return LocalFileStorage(settings.data_dir / "intake")
 
 EngineDep = Annotated[Engine, Depends(get_engine)]
 
@@ -38,6 +48,8 @@ def get_store(engine: EngineDep) -> SqlResultStore:
 def get_event_store(engine: EngineDep) -> SqlEventStore:
     return SqlEventStore(engine)
 
+def get_intake_store(engine: EngineDep) -> SqlIntakeStore:
+    return SqlIntakeStore(engine)
 
 def get_job_store() -> SqlJobStore:
     return SqlJobStore(get_engine())
@@ -72,3 +84,5 @@ JobsDep = Annotated[SqlJobStore, Depends(get_job_store)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 PageDep = Annotated[Page, Depends(pagination)]
 NowDep = Annotated[float, Depends(get_now)]
+FileStorageDep = Annotated[FileStorage, Depends(get_file_storage)]
+IntakeStoreDep = Annotated[SqlIntakeStore, Depends(get_intake_store)]

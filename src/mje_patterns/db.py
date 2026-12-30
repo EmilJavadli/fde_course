@@ -1,5 +1,5 @@
 """Database tables and engine creation (SQLite locally/tests, Postgres in the cloud)."""
-from sqlalchemy import Column, DateTime, Engine, MetaData, String, Table, Text, create_engine
+from sqlalchemy import Column, DateTime, Engine, MetaData, String, Table, Text, create_engine, Integer
 from sqlalchemy.pool import StaticPool
 
 metadata = MetaData()
@@ -31,6 +31,29 @@ jobs = Table(
     Column("error", Text, nullable=True),               # set when failed (safe message only)
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
+)
+
+intake_claims = Table(  # exactly-once: one row per file CONTENT (sha256)
+    "intake_claims",
+    metadata,
+    Column("sha256", String(64), primary_key=True),
+    Column("status", String(20), nullable=False),  # processing | processed
+    Column("file_name", String(500), nullable=False),
+    Column("claimed_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+)
+
+intake_register = Table(  # audit trail: one row per file HANDLED (append-only)
+    "intake_register",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("file_name", String(500), nullable=False),
+    Column("sha256", String(64), nullable=False, index=True),
+    Column("status", String(20), nullable=False),  # processed | failed | duplicate
+    Column("row_count", Integer, nullable=False),
+    Column("issue_count", Integer, nullable=False),
+    Column("message", Text, nullable=False),
+    Column("handled_at", DateTime(timezone=True), nullable=False),
 )
 
 

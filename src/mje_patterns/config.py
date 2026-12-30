@@ -42,6 +42,12 @@ class Settings(BaseSettings):
     llm_api_key: SecretStr | None = None
     database_url: SecretStr = SecretStr("sqlite:///./data/mje.db")  # local default; prod must override
 
+    # --- file intake ---
+    intake_backend: Literal["local", "blob"] = "local"
+    intake_format: str = "sap_pl"  # a key of formats.FORMATS
+    blob_connection_string: SecretStr | None = None
+    blob_container: str = Field(default="intake", pattern=r"^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$")
+
     @field_validator("api_keys")
     @classmethod
     def at_least_one_key(cls, value: SecretStr) -> SecretStr:
@@ -63,6 +69,14 @@ class Settings(BaseSettings):
             raise ValueError("prod must use a real database, not SQLite")
         if len(self.webhook_secret.get_secret_value()) < 32:
             raise ValueError("prod webhook secret must be at least 32 characters")
+        if self.intake_backend != "blob":
+            raise ValueError("prod must use blob storage for the intake, not local folders")
+        return self
+
+    @model_validator(mode="after")
+    def blob_needs_connection_string(self) -> "Settings":
+        if self.intake_backend == "blob" and self.blob_connection_string is None:
+            raise ValueError("intake_backend=blob requires MJE_BLOB_CONNECTION_STRING")
         return self
 
     def api_key_list(self) -> list[str]:
@@ -87,6 +101,10 @@ class Settings(BaseSettings):
             "webhook_secret": "set",
             "llm_api_key": "set" if self.llm_api_key else "not set",
             "database_url": "set",
+            "intake_backend": self.intake_backend,
+            "intake_format": self.intake_format,
+            "blob_container": self.blob_container,
+            "blob_connection_string": "set" if self.blob_connection_string else "not set",
         }
 
 

@@ -11,7 +11,7 @@ from mje_patterns.config import Settings
 STRONG = "k" * 40
 PROD_DB = "postgresql://user:pw@db.example.com:5432/mje"   # fake; nothing connects to it
 BASE_ENV = {"MJE_API_KEYS": "dev-key", "MJE_WEBHOOK_SECRET": "wh-secret"}
-
+PROD_BLOB = "DefaultEndpointsProtocol=https;AccountName=fake;AccountKey=ZmFrZQ==;EndpointSuffix=core.windows.net"
 
 def make(env: dict) -> Settings:
     """Build Settings from exactly these env vars, ignoring any real .env file."""
@@ -41,7 +41,8 @@ class TestTask1RequiredSecrets(unittest.TestCase):
 
     def test_prod_accepts_strong_secrets(self):
         s = make({"MJE_APP_ENV": "prod", "MJE_API_KEYS": STRONG,
-                    "MJE_WEBHOOK_SECRET": STRONG, "MJE_DATABASE_URL": PROD_DB})
+                    "MJE_WEBHOOK_SECRET": STRONG, "MJE_DATABASE_URL": PROD_DB,
+                      "MJE_INTAKE_BACKEND": "blob", "MJE_BLOB_CONNECTION_STRING": PROD_BLOB})
         self.assertEqual(s.app_env, "prod")
 
     def test_prod_rejects_sqlite(self):
